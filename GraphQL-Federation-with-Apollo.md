@@ -1,4 +1,4 @@
-(Apollo Federation article on Medium)[https://blog.apollographql.com/apollo-federation-f260cf525d21]
+[Apollo Federation article on Medium](https://blog.apollographql.com/apollo-federation-f260cf525d21)
 
 ## Concepts
 - Entities: types that are referenced across different services. They are annotated with `@key`\
