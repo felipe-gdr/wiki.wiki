@@ -49,6 +49,7 @@ const gateway = new ApolloGateway({
 3. what is the difference between "federation" and "schema stitching"?
 
 
+## Links
 - [Federation demo repo](https://github.com/apollographql/federation-demo)
 - [Federation in Apollo docs](https://www.apollographql.com/docs/apollo-server/federation/introduction/)
 - [Migrating from schema stitching to federation](https://www.apollographql.com/docs/apollo-server/federation/migrating-from-stitching/)
