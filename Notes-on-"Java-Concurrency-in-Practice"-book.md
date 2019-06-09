@@ -31,3 +31,52 @@ When catching a `InterruptedException` a Task should take care to preserve the e
 
 ### Summary
 > End-of-lifecycle issues for tasks, threads, services, and applications can add complexity to their design and implementation. Java does not provide a preemptive mechanism for cancelling activities or terminating threads. Instead, it provides a cooperative interruption mechanism that can be used to facilitate cancellation, but it is up to you to construct protocols for cancellation and use them consistently. Using FutureTask and the Executor framework simplifies building cancellable tasks and services.
+
+## Chapter 8: Applying Thread Pools
+Not all tasks are compatible with all execution policies: dependant tasks, tasks that are not thread-safe (run well on environments with no concurrency and badly on environments with concurrency), response time sensitive tasks (result on slow execution if the environment doesn't provide enough threads/liveness), tasks that use `ThreadLocal` (thread pools will reuse threads for different tasks).
+
+> Thread pools work best when tasks are homogeneous and independent
+Homogeneous: same/similar duration
+
+**Thread starvation deadlock**: Deadlock occurs because task A is waiting for task B to complete, but task B is not allocated a thread because it's on the queue, and the queue doesn't move because task A is blocked, waiting for task B to complete
+
+- using timed versions of methods that block/wait (like `Thread.join`, `Queue.put`, etc) is a good practice to avoid long running tasks to clog the queue
+
+### Thread pool sizes
+> Thread pool sizes should rarely be hard-coded; instead pool sizes should be provided by a configuration mechanism or computed dynamically by consulting Runtime.availableProcessors.
+
+### ThreadPoolExecutor
+Easy easy to configure and create an Executor:
+```
+    public ThreadPoolExecutor(int corePoolSize,
+                              int maximumPoolSize,
+                              long keepAliveTime,
+                              TimeUnit unit,
+                              BlockingQueue<Runnable> workQueue,
+                              ThreadFactory threadFactory,
+                              RejectedExecutionHandler handler) {
+```
+
+*Thread safety through thread confinement*: you get thread safety because your task never run concurrently (ie. single threaded environment)
+
+> A SynchronousQueue is not really a queue at all, but a mechanism for managing handoffs between threads
+
+#### Saturation Policy
+Defines what happens when a bounded work queue is full. Java library implementations of `RejectedExecutionHandler` have a few of the most used policies: Discard, abort and run on callers thread.
+
+#### Thread factories
+One simple and good reason for using custom thread factories is to assign meaningful names to threads
+
+```
+public class MyThreadFactory implements ThreadFactory {
+  private final String poolName;
+
+  public MyThreadFactory(String poolName) {
+    this.poolName = poolName;
+  }
+
+  public Thread newThread(Runnable runnable) {
+    return new MyAppThread(runnable, poolName);
+  }
+}
+```
