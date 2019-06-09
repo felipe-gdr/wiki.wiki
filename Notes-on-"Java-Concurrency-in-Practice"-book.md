@@ -22,4 +22,12 @@ For example: using a flag that the task checks periodically to verify if the cal
 
 ### interrupt()
 
-Calling `interrupt` on a thread is often times better than having our own "cancellation" flag. `interrupt` changes the inner Thread state, and that state is checked by other Java native methods like `sleep`, `wait`, `BlockingQueue#put/take`, those methods will throw exceptions when the running thread is interrupted, avoiding unexpected blockings. (See [TestBrokenBlockingQueue.java](java/src/test/java/wiki/concurrency/TestBrokenBlockingQueue.java) and [TestBlockingQueue.java](java/src/test/java/wiki/concurrency/TestBlockingQueue.java) and 
+Calling `interrupt` on a thread is often times better than having our own "cancellation" flag. `interrupt` changes the inner Thread state, and that state is checked by other Java native methods like `sleep`, `wait`, `BlockingQueue#put/take`, those methods will throw exceptions when the running thread is interrupted, avoiding unexpected blockings. (See [TestBrokenBlockingQueue.java](java/src/test/java/wiki/concurrency/TestBrokenBlockingQueue.java) and [TestBlockingQueue.java](java/src/test/java/wiki/concurrency/TestBlockingQueue.java).
+
+
+### InterruptedException
+When catching a `InterruptedException` a Task should take care to preserve the executing thread's interruption status. It should propagate the exception up or restore the interruption status by calling `Thread.currentThread().interrupt()`.
+
+
+### Summary
+> End-of-lifecycle issues for tasks, threads, services, and applications can add complexity to their design and implementation. Java does not provide a preemptive mechanism for cancelling activities or terminating threads. Instead, it provides a cooperative interruption mechanism that can be used to facilitate cancellation, but it is up to you to construct protocols for cancellation and use them consistently. Using FutureTask and the Executor framework simplifies building cancellable tasks and services.
