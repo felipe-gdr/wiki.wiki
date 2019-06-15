@@ -94,3 +94,16 @@ public class MyThreadFactory implements ThreadFactory {
 > calling an alien method with a lock held is difficult to analyze and therefore risky.
 
 > Calling a method with no locks held is called an open call [CPJ 2.4.1.3]
+
+### Other liveness hazards
+
+#### Starvation
+Threads never get access to resources (ex.: CPU cycles) they need to proceed with the execution. Thread starvation may be a result of poorly configured thread priorities.
+
+> Avoid the temptation to use thread priorities, since they increase platform dependence and can cause liveness problems. Most concurrent applications can use the default priority for all threads.
+
+### Poor responsiveness
+Threads are executing, but in a pace which is slower than desired. This can occur when one (or several) threads are consuming all CPU cycles, or when a thread is holding a lock for too long.
+
+### Livelock
+Threads are continuously executing but without making any real progress. Example: a thread processes items in a queue, items that fail processing are put back at the head of the queue, the process then tries to process the "poisoned" item again and fails, putting it back at the head of the queue. This cycles is repeated indefinitely, making the application unresponsive. 
