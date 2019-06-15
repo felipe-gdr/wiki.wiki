@@ -80,3 +80,17 @@ public class MyThreadFactory implements ThreadFactory {
   }
 }
 ```
+
+## Chapter 10: Avoiding Liveness Hazards
+
+### Lock ordering deadlock
+> A program will be free of lock-ordering deadlocks if all threads acquire the locks they need in a fixed global order.
+
+![Lock ordering deadlock example](https://learning.oreilly.com/library/view/java-concurrency-in/0321349601/graphics/ch10fig01.gif)
+
+* Nested lock acquisitions can be dangerous
+* Use **induced locking** to prevent deadlocks with nested acquisitions
+
+> calling an alien method with a lock held is difficult to analyze and therefore risky.
+
+> Calling a method with no locks held is called an open call [CPJ 2.4.1.3]
