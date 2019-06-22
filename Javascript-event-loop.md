@@ -9,6 +9,11 @@
 
 * Tasks that animate elements should run inside a `requestAnimationFrame`
 
+![Animation with setTimeout 0](https://github.com/felipe-gdr/wiki/blob/master/images/javascript-event-loop/animate-with-settimeout-0.png)
+
+![Animation with setTimeout 1000/60](https://github.com/felipe-gdr/wiki/blob/master/images/javascript-event-loop/animate-with-settimeout-1000-60.png)
+
+![Animation with requestAnimationFrame](https://github.com/felipe-gdr/wiki/blob/master/images/javascript-event-loop/animate-with-raf.png)
 
 ## Microtasks
 
