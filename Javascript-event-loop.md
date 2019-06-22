@@ -10,10 +10,9 @@
 * Tasks that animate elements should run inside a `requestAnimationFrame`
 
 
-
 ## Microtasks
 
-`Promise` uses microtasks. They are async, so they run after all syncronous code has run.
+`Promise` uses microtasks. They are async, so they run after all syncronous code has run. Another way of putting it: they run when the Javascript stack is empty.
 
 
 ### Differences in how the 3 queues process items:
@@ -33,5 +32,7 @@ loop();
 
 will block execution.
 
+### Code
+Check `https://github.com/felipe-gdr/wiki/tree/master/javascript/event-loop` for a bit of code
 
 
