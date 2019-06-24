@@ -83,7 +83,7 @@ class Mouse extends React.Component {
 
         {/*
           Instead of providing a static representation of what <Mouse> renders,
-          use the `render` prop to dynamically determine what to render.
+          use the `children` prop to dynamically determine what to render.
         */}
         {this.props.children(this.state)}
       </div>
