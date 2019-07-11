@@ -27,3 +27,29 @@ Those missing features are result of deliberate architectural decisions made to 
 ## Performance is important
 > Performance is a driving objective for MongoDB which has shaped much of its design. It uses opportunistic locking in it’s WiredTiger storage engine to maximize concurrency and throughput. It uses as much of RAM as it can as its cache and attempts to automatically choose the correct indexes for queries. In short, almost every aspect of MongoDB was designed to maintain high performance.
 Some responsibilities that are traditionally performed by RDBSs were transferred to developers, all in the name of performance
+
+## Basic operations
+* insert
+* update / updateMany
+* find / findOne
+* delete / deleteMany
+
+NB: empty query `{}` means "all documents", similar to SQL statement without where condition. Example: `db.users.removeMany({})` will remove all documents on the users collection
+
+## Basic data types
+MongoDB's data types are similar to JSON datatypes
+### JSON Data types
+JSON has only 6 data types: null, boolean, numeric, string, array, and object.
+* There's no Date type
+* There's only 1 number type
+
+### MongoDB adds support for more data types
+
+* JSON ones: null, boolean, numeric (The shell defaults to using 64-bit floating point numbers), string, array, and object.
+* Integers: `NumberInt("3"); NumberLong("3");`
+* date: `new Date()`. Dates in the database are just stored as milliseconds since the epoch, they have no timezone information.
+* regular expressions: can be used in queries `{"x" : /foobar/i}`
+* embedded document: like objects `{"x" : {"foo" : "bar"}}`
+* object id: An object id is a 12-byte ID for documents `{"x" : ObjectId()}`
+* binary: can't be manipulated from the shell 
+* code: arbitrary Javascript `{"x" : function() { /* ... */ }}`
