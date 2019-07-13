@@ -102,3 +102,35 @@ Used with `updateOne` and `updateMany`
 
 Array operators:
 * `$push`: adds elements to the end of array, or create the array if it doesn't already exists
+* `$each`: allows pushing multiple elements to an array at once
+```
+db.stock.ticker.updateOne({"_id" : "GOOGL"}, {"$push" : {"hourly" : {"$each" : [562.776, 562.790, 559.123]}}})
+```
+* `$slice`: allows pushing while limiting the total size of the array
+```
+db.movies.updateOne({"genre" : "{"$push" : {"top10" : {"$each" : ["Nightmare on Elm Street", "Saw"], "$slice" : -10}}})
+```
+* `$sort`: sorts the array
+```
+> db.movies.updateOne({"genre" : "horror"},
+... {"$push" : {"top10" : {"$each" : [{"name" : "Nightmare on Elm Street",
+...                                    "rating" : 6.6},
+...                                   {"name" : "Saw", "rating" : 4.3}],
+...                        "$slice" : -10,
+...                        "$sort" : {"rating" : -1}}}})
+```
+* `$ne` and `$addToSet`: can be used to add an element only if it doesn't exist yet
+* `$pop`: removes an item from the top or bottom of the array
+* `$pull`: removes multiple items based on a 
+
+**Upstert**
+it is not an operator, but rather an option to the `updateXXX` operations
+
+Update or insert a new document
+* The insert operation will use the filter object as a based and apply the update object on top of that
+* `$setOnInsert` can be used in conjunction with `upsert` to set a value only if the document is being inserted, but not if it's being updated
+
+**Save**
+is a shell helper that will create a new document or update an existing one (if the object passed to the function contains an `_id` value)
+
+* `findOneAndUpdate`, `findOneAndDelete`, `findOneAndReplace`: performance change operations and return the affected document at the same time.
