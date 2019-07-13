@@ -53,3 +53,52 @@ JSON has only 6 data types: null, boolean, numeric, string, array, and object.
 * object id: An object id is a 12-byte ID for documents `{"x" : ObjectId()}`
 * binary: can't be manipulated from the shell 
 * code: arbitrary Javascript `{"x" : function() { /* ... */ }}`
+
+### _id
+Every document needs an `_id` field, if none is defined during the `insert` operation, MongoDB will assign one for you with of type `ObjectId` with an auto generated value. 
+MongoDB uses ObjectId instead of a simple sequential key because it is hard to synchronise sequential keys across all nodes of a distributed system
+> ObjectIds use 12 bytes of storage, which gives them a string representation that is 24 hexadecimal digits: 2 digits for each byte
+
+Parts of an ObjectId
+
+* Timestamp (4 bytes): can be used to infer the date/time when the document was inserted. Allow for pretty good sorting by create date; makes up a good index
+* Machine (3 bytes): based on the hostname of the machine
+* PID (2 bytes): to support multiple MongoDB processes running on the same machine
+* Increment(3 bytes): Allows for up to 16,777,216 documents inserted per second per process
+
+Example of id generated on my computer: `5d27af72b3a9f8e2bf3bbcf3`
+
+# Operations
+## insertOne and insertMany
+
+* `insert()` is also supported, although is sort of legacy 
+
+* documents can't be larger than 16MB
+
+### insertMany
+* MongoDB currently doesn't support messages/queries bigger than 48MB
+* options: `ordered: true` to ensure insert order (at the expense of potentially worse performance). Ordered is the default
+* if an error occurs while inserting one of the documents. If `ordered: true`: MongoDB will stop there and will not try to insert any more items. If `ordered: false`: MongoDB will continue inserting items.
+
+## deleteOne, deleteMany and drop
+
+* `delete()` is also supported, although is sort of legacy 
+
+* `deleteOne()` will delete the first document that MongoDB finds. Which document is found first depend on several factors: order of inclusion, indexes, updates made to documents, etc.
+
+* `drop()` is similar to `deleteMany({})`. `drop()` will remove the entire collection, including indexes.
+
+## updateOne, updateMany and replaceOne
+
+### replaceOne
+Replaces the whole document. Common use case: find the document, update the returning object, call `replaceOne` filtering by `_id` and passing the updated object on the 2nd parameter.
+* If the object passed on the 2nd parameter doesn't have an `_id` field, MongoDB will assign it a new one, and the original document will be removed
+
+### Atomic update operators
+Used with `updateOne` and `updateMany`
+* `$inc`: increment (or decrement) a numeric value by a certain amount, or create the new field, if it doesn't already exists
+* `$set`: set new value to or create new field if it doesn't already exists
+* `$unset`: remove field
+
+Array operators:
+* `$push`: adds elements to the end of array, or create the array if it doesn't already exists
