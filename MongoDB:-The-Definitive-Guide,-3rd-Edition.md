@@ -134,3 +134,50 @@ Update or insert a new document
 is a shell helper that will create a new document or update an existing one (if the object passed to the function contains an `_id` value)
 
 * `findOneAndUpdate`, `findOneAndDelete`, `findOneAndReplace`: performance change operations and return the affected document at the same time.
+
+# Querying
+
+* `find()` returns a cursor that can be used to fetch batches of document 
+* Empty query `{}` returns all documents. If `find()` is not given any query it defaults to the empty query.
+* Multiple fields in a query are interpreted as **AND** statements
+* The second argument of `find()` can be used to specify a subset of fields you want to query. `db.users.find({}, {"username" : 1, "email" : 1})` will return only the `username` and `email` fields. `db.users.find({}, {"username" : 0, "email" : 0})` will return **all the fields except for `username` and `email`**
+**NB: `_id` is returned by default** but you can prevent that from happening by passing `{_id: 0}` on the second argument of `find`
+* Query field values cannot reference other fields in the DB. However, this can be achieved by using the `$where` operation, which is not as performant as a simple query.
+
+## Query conditionals
+
+* `$lt`, `$lte`, `$gt`, and `$gte`. Example: `db.users.find({"age" : {"$gte" : 18, "$lte" : 30}})`
+* `$ne` (not equal)
+
+## OR queries
+* `$in`: can be used to query a list of values for a given key: `db.raffle.find({"ticket_no" : {"$in" : [725, 542, 390, "ABC"]}})`
+* the opposite of `$in` is `$nin`
+* `$or`: is more general and flexible. It takes an array of criteria, and it can contain other conditionals: `db.raffle.find({"$or" : [{"ticket_no" : {"$in" : [725, 542, {"winner" : true}]})`
+
+## $not
+Can be applied to any other criteria and it will negate the check of that criteria: `db.users.find({"id_num" : {"$not" : {"$mod" : [5, 1]}}})`
+
+## Regex
+Use the `$regex` operator: `db.users.find({"name" : /joey?/i})`
+
+## Querying arrays
+Arrays in documents can be easily queried
+```
+> db.food.insertOne({"fruit" : ["apple", "banana", "peach"]})
+> db.food.find({"fruit" : "banana"}) // will return the document inserted above
+```
+* `$all` can be used to specify multiple array elements to be matched: `db.food.find({fruit : {$all : ["apple", "banana"]}})` returns documents that have both "apple" and "banana" in the `fruit` array (element order inside array doesn't matter)
+
+* the index syntax: `db.food.find({"fruit.2" : "peach"})` searches for "peach" on the index 2 of arrays
+
+* `$size` can be used to filter based on array size. `$size` can't be combined with other operationals, like `$ge` for example.
+
+* `$slice` can be used on the second argument of `find()` to return a sub-array: `db.blog.posts.findOne(criteria, {"comments" : {"$slice" : 10}})` will return the first 10 comments. `db.blog.posts.findOne(criteria, {"comments" : {"$slice" : [23, 10]}})` will return a subset of comments with 10 items starting on index 23 -> useful for pagination
+
+* matching array element: `db.blog.posts.find({"comments.name" : "bob"}, {"comments.$" : 1})` will return **the first** comment made by "bob"
+
+* `$elemMatch`can be used to apply criteria to each item of the array: `db.test.find({"x" : {"$elemMatch" : {"$gt" : 10, "$lt" : 20}})` would return documents where the "x" array had at least 1 element that is greater than 10 and lower than 20. As a contrast, this naive query `db.test.find({"x" : {"$gt" : 10, "$lt" : 20}})` would returnn documents where the "x" array had at least 1 item that is greater than 10 and at least one item that is lower than 20, **they could be different items**.
+
+* `min()` and `max()` can be applied if the array field being queried is indexed: `db.test.find({"x" : {"$gt" : 10, "$lt" : 20}).min({"x" : 10}).max({"x" : 20})`
+
+## Querying embedded documents
