@@ -194,3 +194,48 @@ This is kind of the last resource. Use it when nothing else can be used. It allo
 > "$where" queries should not be used unless strictly necessary: they are much slower than regular queries. Each document has to be converted from BSON to a JavaScript object and then run through the "$where" expression. Indexes cannot be used to satisfy a "$where", either. Hence, you should use "$where" only when there is no other way of doing the query. You can cut down on the penalty by using other query filters in combination with "$where". If possible, an index will be used to filter based on the non-$where clauses; the "$where" expression will be used only to fine-tune the results.
 
 ## Cursors
+
+On the shell, if you don’t assign the result of `find()` into a variable, MongoDB will automatically iterate over the first few results and output them. 
+
+Use `hasNext()` and `next()` to iterate over elements:
+
+```
+> while (cursor.hasNext()) {
+...     obj = cursor.next();
+...     // do stuff
+... }
+```
+
+Also, the curse class implements Javascript's iterator interface, so `forEach` can also be used:
+```
+> var cursor = db.people.find();
+> cursor.forEach(function(x) {
+...     print(x.name);
+... });
+```
+
+> When you call find, the shell does not query the database immediately. It waits until you start requesting results to send the query, which allows you to chain additional options onto a query before it is performed.
+
+```
+> var cursor = db.foo.find().sort({"x" : 1}).limit(1).skip(10); // query is not yet sent to DB
+> cursor.hasNext() // query is sent to DB. First 100 items (or 4MB or results, whatever is smaller) are eagerly fetched.
+```
+
+### Limits, Skips and Sorts
+
+`limit` and `skip` can be used for pagination: `db.users.find().limit(10).skip(20)`.
+
+`sort` can be used to sort results by any number of fields in ASC (1) or DESC(-1) order: `db.c.find().sort({username : 1, age : -1})`
+
+**NB: large skips are not very performant.** Often, pagination can be done without having to use `skip`: use the field that is being used to sort the list, get the value of that field for the last element on the current page, use that value as a query filter to fetch next page.
+
+### Advanced query options
+
+Advanced query options can be passed using the `._addSpecial` function: `db.foo.find()._addSpecial('$showDiskLoc',true)`
+
+### Closing cursors
+> There are a couple of conditions that can cause the death (and subsequent cleanup) of a cursor. First, when a cursor finishes iterating through the matching results, it will clean itself up. Another way is that, when a cursor goes out of scope on the client side, the drivers send the database a special message to let it know that it can kill that cursor. Finally, even if the user hasn’t iterated through all the results and the cursor is still in scope, after 10 minutes of inactivity, a database cursor will automatically “die.” This way, if a client crashes or is buggy, MongoDB will not be left with thousands of open cursors.
+
+### Database commands
+
+Example: `db.runCommand({"drop" : "test"});`
