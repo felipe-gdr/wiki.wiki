@@ -181,3 +181,16 @@ Arrays in documents can be easily queried
 * `min()` and `max()` can be applied if the array field being queried is indexed: `db.test.find({"x" : {"$gt" : 10, "$lt" : 20}).min({"x" : 10}).max({"x" : 20})`
 
 ## Querying embedded documents
+
+* query for embedded keys using dot notation: `db.people.find({"name.first" : "Joe", "name.last" : "Schmoe"})`
+* use `$elemMatch` to query an object that is part of an array and apply multiple criteria to the same object: `db.blog.find({"comments" : {"$elemMatch" : {"author" : "joe", "score" : {"$gte" : 5}}}})`
+
+## $where Queries
+
+This is kind of the last resource. Use it when nothing else can be used. It allows us to run arbitrary Javascript code on our queries.
+
+> The most common case for using "$where" is to compare the values for two keys in a document.
+
+> "$where" queries should not be used unless strictly necessary: they are much slower than regular queries. Each document has to be converted from BSON to a JavaScript object and then run through the "$where" expression. Indexes cannot be used to satisfy a "$where", either. Hence, you should use "$where" only when there is no other way of doing the query. You can cut down on the penalty by using other query filters in combination with "$where". If possible, an index will be used to filter based on the non-$where clauses; the "$where" expression will be used only to fine-tune the results.
+
+## Cursors
