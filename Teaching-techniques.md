@@ -17,10 +17,32 @@
 - Instructor and TAs need to communicate -> TAs can ask relevant questions if students are not doing so -> 
 
 
-D 
+## Discussions
+- get the students to explain the code to each other
 
-M
-A
+> Example: "Everyone explain lines 1-5 on the board to your partners.”
+
+## Motivation
+- pump your students up!
+
+- change the tone of voice during important/critical parts of the explanation
+- make students clap to each other when they get something right
+- make lots of compliments
+- "fight speach" when they're feeling like giving up: "you can do it!", "I know is hard, but when you get it right it's going to be very rewarding", "I had the same difficulties when I was learning as well"
+ 
+## Awareness
+- make sure **all** the students are participating and not only a select group of better/more interested students
+
+- call out a single student: "Hey Carol, can you tell us what does this line of code do?"
+- call out a group: "Someone from this row/corner/side of the classroom could tell me what is wrong with this code?"
+- use students on your examples: create an array of students, and object representing the movies they like, etc.
+
+## Noise
+- get the students to increase their noise
+
+- "if you think this is going to resolve to 'true' stomp your feet"
+- get students to clap to one another
+
 N
 
 
