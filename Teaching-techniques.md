@@ -42,9 +42,3 @@
 
 - "if you think this is going to resolve to 'true' stomp your feet"
 - get students to clap to one another
-
-N
-
-
-
-
