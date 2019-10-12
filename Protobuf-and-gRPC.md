@@ -60,6 +60,9 @@ These rules should always be followed while evolving the message description:
 - you may delete optional or repeated fields.
 - you may add new optional or repeated fields but you must use fresh tag numbers (i.e. tag numbers that were never used in this protocol buffer, not even by deleted fields).
 
+Protobuf X Json comparison on server-to-server and WebApp: https://auth0.com/blog/beating-json-performance-with-protobuf/ (code here https://github.com/brunokrebs/auth0-speed-test)
+
+
 ## gRPC
 By default, gRPC uses Protobuf as a serialization mechanism, although it can use other data formats, like JSON.
 
