@@ -66,6 +66,48 @@ Protobuf X Json comparison on server-to-server and WebApp: https://auth0.com/blo
 ## gRPC
 By default, gRPC uses Protobuf as a serialization mechanism, although it can use other data formats, like JSON.
 
+gRPC defines the service methods in the *.proto file, like the message definitions:
+
+```
+service HelloService {
+  rpc SayHello (HelloRequest) returns (HelloResponse);
+}
+
+message HelloRequest {
+  string greeting = 1;
+}
+
+message HelloResponse {
+  string reply = 1;
+}
+```
+
+### Types of gRPC service methods:
+
+1. **Unary RPCs**: 
+```
+rpc SayHello(HelloRequest) returns (HelloResponse){
+}
+```
+
+2. **Server streaming RPCs**: 
+```
+rpc LotsOfReplies(HelloRequest) returns (stream HelloResponse){
+}
+```
+
+3. **Client streaming RPCs**: 
+```
+rpc LotsOfGreetings(stream HelloRequest) returns (HelloResponse) {
+}
+```
+
+4. **Bidirectional streaming RPCs**: 
+```
+rpc BidiHello(stream HelloRequest) returns (stream HelloResponse){
+}
+```
+
 
 https://grpc.io
 
